@@ -1,19 +1,31 @@
-import Navbar from "@/app/ui/components/navbar/Navbar";
-import ShowcaseBox from "@/app/ui/components/showcase/ShowcaseBox";
+import type { Metadata } from "next";
+import { ProjectCard } from "@/app/components/project-card";
+import { SiteFooter, SiteHeader } from "@/app/components/site";
+import FeaturedProjectsData from "@/app/data/projects/FeaturedProjectsData";
 import ProjectsData from "@/app/data/projects/ProjectsData";
 
-export default function Page() {
-	return (
-		<main id="project-main" className="main fixed inset-0 overflow-y-scroll w-full overflow-x-hidden">
-			<Navbar isHomePage={false} parentSelector="#project-main" />
+export const metadata: Metadata = {
+  title: "Projects",
+  description: "Open-source projects and web experiments by Febin Nelson P.",
+  alternates: { canonical: "/projects" },
+};
 
-			<section
-				className="main-section pt-28 text-dark dark:text-light overflow-x-hidden"
-				id="main"
-			>
-				<h1 className="text-5xl mb-10">Projects</h1>
-				<ShowcaseBox data={ProjectsData} featured={false} />
-			</section>
-		</main>
-	);
+export default function Projects() {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" className="archive frame">
+        <div className="archive-intro">
+          <h1>Project archive<span className="hero-period">.</span></h1>
+          <p>Languages, tools, and experiments for the browser.</p>
+        </div>
+        <div className="archive-grid">
+          {[...FeaturedProjectsData, ...ProjectsData].map((project) => (
+            <ProjectCard key={project.title} project={project} heading="h2" />
+          ))}
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

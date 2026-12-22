@@ -1,18 +1,6 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { siteUrl } from "./data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	return [
-		{
-			url: process.env.URL!,
-			lastModified: new Date(),
-			changeFrequency: "yearly",
-			priority: 1,
-		},
-		{
-			url: process.env.URL! + "/projects",
-			lastModified: new Date(),
-			changeFrequency: "monthly",
-			priority: 0.8,
-		},
-	];
+  return ["/", "/projects"].map((path) => ({ url: new URL(path, siteUrl).href }));
 }

@@ -1,74 +1,41 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-import { textFont } from "@/app/ui/fonts";
-import Background from "./ui/background/Background";
+
+import { siteUrl } from "./data/site";
+
+const bodyFont = localFont({
+  src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+  variable: "--font-body",
+  weight: "200 800",
+  display: "swap",
+  adjustFontFallback: "Arial",
+});
+
+const monoFont = localFont({
+  src: "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+  variable: "--font-mono",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
-	metadataBase: new URL("https://fbn776.vercel.app"),
-	title: "Febin Nelson P",
-	description:
-		"Welcome to Febin's Portfolio. I'm a computer science student and a software developer. I love to build things that make a difference.",
-
-	applicationName: "Portfolio",
-
-	authors: [
-		{
-			name: "fbn776",
-			url: "https://fbn776.vercel.app",
-		},
-	],
-
-	keywords: [
-		"Febin",
-		"Febin Nelson P",
-		"Febin Nelson",
-		"fbn776",
-		"Portfolio",
-		"Computer Science",
-		"Software Development",
-	],
-
-	icons: {
-		apple: "/apple-touch-icon.png",
-		icon: [
-			{
-				url: "/favicon-32x32.png",
-				sizes: "32x32",
-				type: "image/png",
-			},
-			{
-				url: "/favicon-16x16.png",
-				sizes: "16x16",
-				type: "image/png",
-			},
-		],
-		other: [
-			{
-				rel: "mask-icon",
-				url: "/safari-pinned-tab.svg",
-				color: "#5bbad5",
-			},
-		],
-	},
-
-	manifest: "/site.webmanifest",
+  metadataBase: new URL(siteUrl),
+  title: { default: "Febin Nelson P · Software Engineer", template: "%s · Febin Nelson P" },
+  description: "Portfolio of Febin Nelson P, a software engineer in Kerala, India. Explore backend work, web apps, and browser experiments.",
+  authors: [{ name: "Febin Nelson P", url: siteUrl }],
+  icons: { icon: "/mark.svg", apple: "/apple-touch-icon.png" },
 };
 
-export const viewport: Viewport = {
-	themeColor: "#da532c",
-};
+export const viewport: Viewport = { themeColor: "#10110e" };
 
-export default function RootLayout({
-	children,
-}: Readonly<{
-	children: React.ReactNode;
-}>) {
-	return (
-		<html lang="en">
-			<body className={`${textFont.className} dark overflow-x-hidden`}>
-				<Background />
-				{children}
-			</body>
-		</html>
-	);
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" id="top">
+      <body className={`${bodyFont.variable} ${monoFont.variable}`}>
+        <a className="skip-link" href="#main">Skip to content</a>
+        {children}
+      </body>
+    </html>
+  );
 }
