@@ -6,8 +6,9 @@
       "name": "portfolio",
       "dependencies": {
         "@emailjs/browser": "^4",
-        "@fontsource-variable/manrope": "^5",
-        "@fontsource/ibm-plex-mono": "^5",
+        "@fontsource-variable/geist": "^5.3.1",
+        "@fontsource-variable/geist-mono": "^5.3.1",
+        "@fontsource/caveat": "^5.3.1",
         "gsap": "^3",
         "lenis": "^1",
         "next": "16.5.3",
@@ -82,9 +83,11 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.4.1", "", { "dependencies": { "@eslint/core": "^0.17.0", "levn": "^0.4.1" } }, "sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA=="],
 
-    "@fontsource-variable/manrope": ["@fontsource-variable/manrope@5.3.2", "", {}, "sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw=="],
+    "@fontsource-variable/geist": ["@fontsource-variable/geist@5.3.1", "", {}, "sha512-s87HOQJ5W0CjbcUleorSPFCZHs/P8i/a3Pl/OWU6U0LAKJAY01HuwVe2JRshu0agZCQnuf8SYDZDp0RuBWN38w=="],
 
-    "@fontsource/ibm-plex-mono": ["@fontsource/ibm-plex-mono@5.3.2", "", {}, "sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w=="],
+    "@fontsource-variable/geist-mono": ["@fontsource-variable/geist-mono@5.3.1", "", {}, "sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw=="],
+
+    "@fontsource/caveat": ["@fontsource/caveat@5.3.1", "", {}, "sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 

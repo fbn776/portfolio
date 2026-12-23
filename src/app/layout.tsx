@@ -1,20 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-
 import { siteUrl } from "./data/site";
 
-const bodyFont = localFont({
-  src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+const sans = localFont({
+  src: "../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
   variable: "--font-body",
-  weight: "200 800",
+  weight: "100 900",
   display: "swap",
-  adjustFontFallback: "Arial",
 });
 
-const monoFont = localFont({
-  src: "../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+const mono = localFont({
+  src: "../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2",
   variable: "--font-mono",
+  weight: "100 900",
+  display: "swap",
+});
+
+const note = localFont({
+  src: "../../node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2",
+  variable: "--font-note",
+  weight: "600",
   display: "swap",
   preload: false,
 });
@@ -22,17 +28,17 @@ const monoFont = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Febin Nelson P · Software Engineer", template: "%s · Febin Nelson P" },
-  description: "Portfolio of Febin Nelson P, a software engineer in Kerala, India. Explore backend work, web apps, and browser experiments.",
+  description: "Software engineer in Kerala, India. Explore Febin Nelson’s backend systems, developer tools, and experiments for the web.",
   authors: [{ name: "Febin Nelson P", url: siteUrl }],
   icons: { icon: "/mark.svg", apple: "/apple-touch-icon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#10110e" };
+export const viewport: Viewport = { themeColor: "#f9f9f6" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" id="top">
-      <body className={`${bodyFont.variable} ${monoFont.variable}`}>
+      <body className={`${sans.variable} ${mono.variable} ${note.variable}`}>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
       </body>
